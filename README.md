@@ -1,4 +1,4 @@
-# AgentControl
+# LangRun (AgentControl v0.1)
 
 A runtime governance layer for AI agents.
 
@@ -18,7 +18,7 @@ It is not a new agent framework, tracer, guardrail library, or eval engine. It i
 | Implementation plan + design — [plan.md](./specs/001-agentcontrol-runtime-governance/plan.md) | Constitution-checked, all deviations verified against source |
 | Task breakdown — [tasks.md](./specs/001-agentcontrol-runtime-governance/tasks.md) | 87 tasks across 7 phases |
 | Library code — `agentcontrol/` | Implemented: types, config, OTel recorder, OPA provider, LangGraph adapter/middleware/review, `ControlPlane` |
-| Tests — `tests/{unit,integration,conformance}/` | 154 passing, 1 skipped (MCP conformance needs a live server) |
+| Tests — `tests/{unit,integration,conformance}/` | 163 passing, 5 skipped without a live `opa run --server` (166 pass with one up) |
 
 Three real bugs were found and fixed during implementation, not just planned around — see [research.md §R9](./specs/001-agentcontrol-runtime-governance/research.md) and [§R10](./specs/001-agentcontrol-runtime-governance/research.md) for all three, with reproductions. The third (§R10) is a reminder worth keeping in mind for any future work here: every OPA request was mocked in tests until a real `opa` binary was installed post-implementation and immediately found the default endpoint path was wrong — every mocked test had been asserting the client's own assumption, not deriving it from what a real server actually returns.
 
@@ -109,4 +109,4 @@ Carried forward deliberately rather than resolved by assumption:
 
 ## License
 
-Not yet chosen.
+Copyright 2026 Kowshik Padala. Licensed under the [Apache License, Version 2.0](LICENSE), as declared in `pyproject.toml`.
